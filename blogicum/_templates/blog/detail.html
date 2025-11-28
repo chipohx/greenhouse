@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+  {{ post.title }}
+{% endblock %}
+{% block main %}
+  <main>
+    <div class="container py-5">
+      <article>
+        <h1>{{ post.title }}</h1>
+        <ul>
+          <li>Место: {{ post.location.name }}</li>
+          <li>Дата: {{ post.pub_date }}</li>
+          <li>
+            Категория: <a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
+          </li>
+        </ul>
+        <p>{{ post.text|linebreaksbr }}</p>
+      </article>
+    </div>
+  </main>
+{% endblock %}

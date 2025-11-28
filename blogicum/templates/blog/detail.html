@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}
+  {{ post.title }} | {% if post.location and post.location.is_published %}{{ post.location.name }}{% else %}Теплица не указана{% endif %} |
+  {{ post.pub_date|date:"d E Y" }}
+{% endblock %}
+{% block content %}
+  <div class="col d-flex justify-content-center">
+    <div class="card" style="width: 40rem;">
+      <div class="card-body">
+        {% if post.image %}
+          <a href="{{ post.image.url }}" target="_blank">
+            <img class="border-3 rounded img-fluid img-thumbnail mb-2 mx-auto d-block" src="{{ post.image.url }}">
+          </a>
+        {% endif %}
+        <h5 class="card-title">{{ post.title }}
+          {% if post.work_type %}
+            <span class="badge bg-info text-dark">{{ post.get_work_type_display }}</span>
+          {% endif %}
+          <span class="badge {% if post.status == 'completed' %}bg-success{% elif post.status == 'overdue' %}bg-danger{% else %}bg-secondary{% endif %}">
+            {{ post.get_status_display }}
+          </span>
+        </h5>
+        <h6 class="card-subtitle mb-2 text-muted">
+          <small>
+            {% if not post.is_published %}
+              <p class="text-danger">Работа деактивирована админом</p>
+            {% elif not post.category.is_published %}
+              <p class="text-danger">Культура деактивирована админом</p>
+            {% endif %}
+            Плановая дата: {{ post.pub_date|date:"d E Y, H:i" }} | Теплица: {% if post.location and post.location.is_published %}{{ post.location.name }}{% else %}Не указана{% endif %}<br>
+            Агроном: <a class="text-muted" href="{% url 'blog:profile' post.author.username %}">@{{ post.author.username }}</a> | 
+            Культура: {% include "includes/category_link.html" %}
+          </small>
+        </h6>
+        <p class="card-text"><strong>Описание работы:</strong><br>{{ post.text|linebreaksbr }}</p>
+        {% if post.resources_planned %}
+          <p class="card-text"><strong>Плановые ресурсы:</strong><br>{{ post.resources_planned|linebreaksbr }}</p>
+        {% endif %}
+        {% if user == post.author %}
+          <div class="mb-2">
+            <a class="btn btn-sm btn-primary" href="{% url 'blog:edit_post' post.id %}" role="button">
+              Редактировать график
+            </a>
+            <a class="btn btn-sm btn-danger" href="{% url 'blog:delete_post' post.id %}" role="button">
+              Удалить график
+            </a>
+          </div>
+        {% endif %}
+        {% include "includes/comments.html" %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

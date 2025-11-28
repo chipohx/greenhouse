@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}
+  Графики работ
+{% endblock %}
+{% block content %}
+  <h1 class="mb-4">Графики работ в теплицах</h1>
+  {% for post in page_obj %}
+    <article class="mb-5">
+      {% include "includes/post_card.html" %}
+    </article>
+  {% endfor %}
+  {% include "includes/paginator.html" %}
+{% endblock %}

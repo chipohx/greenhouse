@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+  Лента записей
+{% endblock %}
+{% block main %}
+  <main>
+    <div class="container py-5">
+      <h1>Лента записей</h1>
+      <hr />
+      {% for post in posts %}
+        <article>
+          <h3>{{ post.title }}</h3>
+          <ul>
+            <li>Место: {{ post.location.name }}</li>
+            <li>Дата: {{ post.pub_date }}</li>
+            <li>
+              Категория: <a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
+            </li>
+          </ul>
+          <p>{{ post.text|truncatewords:10 }}</p>
+          <a href="{% url 'blog:post_detail' post.id %}">Читать полный текст</a>
+        </article>
+        {% if not forloop.last %}
+          <hr />
+        {% endif %}
+      {% empty %}
+        <p>Постов пока не подвезли</p>
+      {% endfor %}
+    </div>
+  </main>
+{% endblock %}
